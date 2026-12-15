@@ -1,0 +1,16 @@
+[
+  {
+    "order": 1,
+    "period": "Mar 2026 — now",
+    "title": "M.S. AI Engineering",
+    "company": "ProfessionAI",
+    "current": true
+  },
+  {
+    "order": 2,
+    "period": "Sep 2013 — Jun 2019",
+    "title": "B.S. Computer Science",
+    "company": "University of Pisa",
+    "current": false
+  }
+]

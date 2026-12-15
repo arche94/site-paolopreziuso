@@ -1,0 +1,26 @@
+{
+  "labels": {
+    "nav": {
+      "home": "Home",
+      "work": "Work",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
+    "work": {
+      "sectionNumber": "§ 01",
+      "sectionTitle": "Selected work",
+      "period": "2018 — 2026",
+      "itemNumberPrefix": "N°"
+    },
+    "experience": {
+      "sectionNumber": "§ 02",
+      "sectionTitle": "Experience & education"
+    },
+    "contact": {
+      "stack": "Stack",
+      "languages": "Languages",
+      "base": "Base",
+      "getInTouch": "Get in touch"
+    }
+  }
+}

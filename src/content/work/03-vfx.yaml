@@ -1,7 +1,0 @@
-order: 3
-title: "VFX pipeline tools"
-period: "2022 — 2023"
-role: "Junior pipeline developer"
-company: "Alps Studios, Torino"
-body: "Built Python and VEX tools used in production on VFX shows, and extended the studio pipeline to better monitor and manage the render farm. Worked on reducing failed or stalled renders and giving artists quicker feedback when something broke."
-stack: ["Python", "VEX", "Houdini"]
