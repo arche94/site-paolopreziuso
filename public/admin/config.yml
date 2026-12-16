@@ -3,11 +3,10 @@ backend:
   name: github
   repo: arche94/site-paolopreziuso
   branch: main
-  base_url: https://auth.teresameivfx.com
-  auth_methods: [oauth]
+  base_url: https://auth.paolopreziuso.com
 
-media_folder: public/uploads
-public_folder: /uploads
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
 
 collections:
   - name: home
