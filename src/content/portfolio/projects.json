@@ -1,7 +1,6 @@
 {
   "items": [
     {
-      "order": 1,
       "title": "AgileFactory MES and APS for manufacturing",
       "period": "2025–2026",
       "role": "Backend Engineer",
@@ -10,7 +9,6 @@
       "stack": ["Node.js", "Python", "MongoDB", "GitHub Actions", "GitFlow"]
     },
     {
-      "order": 2,
       "title": "Dark Souls Notifications",
       "period": "Dec 2025–Jan 2026",
       "role": "Open-source project",
@@ -20,7 +18,6 @@
       "url": "https://github.com/arche94/dark-souls-notifications"
     },
     {
-      "order": 3,
       "title": "Philoom, jacquard fabric manufacturing SaaS",
       "period": "2023–2024",
       "role": "Fullstack / Platform Engineer",
@@ -29,7 +26,6 @@
       "stack": ["Python", "Node.js", "React", "Kubernetes", "AWS", "ML/GenAI"]
     },
     {
-      "order": 4,
       "title": "Augmented reality prototypes and virtual exhibitions",
       "period": "2018–2019",
       "role": "Developer / thesis project",
@@ -38,7 +34,6 @@
       "stack": ["Unity", "C#", "iOS", "Augmented reality"]
     },
     {
-      "order": 5,
       "title": "Machine learning and algorithms projects",
       "period": "2018–2019",
       "role": "Academic projects",

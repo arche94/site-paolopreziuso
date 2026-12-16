@@ -1,14 +1,12 @@
 {
   "items": [
     {
-      "order": 1,
       "period": "Mar 2026–Present",
       "title": "Master in AI Engineering",
       "company": "ProfessionAI, online",
       "current": true
     },
     {
-      "order": 2,
       "period": "Sep 2013 — Jun 2019",
       "title": "B.S. Computer Science",
       "company": "University of Pisa",
