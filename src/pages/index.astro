@@ -23,6 +23,7 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
       <div class="mark-big" aria-hidden="true"><img src={site.logo} alt="" width="360" height="360" /></div>
       <div class="doc-dateline"><span class="marker"></span>{site.hero.dateline.map((item) => <span>{item}</span>)}</div>
       <h1>{site.name}</h1>
+      <p class="hero-role">{site.hero.role}</p>
       <p class="lede">{site.hero.lede}</p>
       <div class="byline"><span>{site.name}</span><a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <span>{site.phone}</span>}</div>
     </section>
@@ -31,7 +32,7 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
         <div class="doc-section-label"><span class="num">{site.labels.work.sectionNumber}</span>{site.labels.work.sectionTitle} &middot; {site.labels.work.period}</div>
         {projects.map((item, i) => <article class="doc-case">
           <div class="idx">{site.labels.work.itemNumberPrefix}&nbsp;{String(i + 1).padStart(2, "0")}</div>
-          <div><h3>{item.title}</h3><div class="meta">{item.period} &middot; {item.role} &middot; {item.company}</div><div class="body">{item.body}</div></div>
+          <div><h3>{item.title}</h3><div class="meta">{item.period} &middot; {item.role} &middot; {item.company}</div><div class="body">{item.body}</div>{item.url && <a class="project-link" href={item.url} target="_blank" rel="noreferrer">View project ↗</a>}</div>
           <div class="stack">{item.stack.map((tag) => <span class="chip">{tag}</span>)}</div>
         </article>)}
       </section>
@@ -59,6 +60,7 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   .doc-dateline { font: 10px var(--mono); text-transform: uppercase; letter-spacing: 2.4px; color: var(--ink-muted); display: flex; gap: 24px; margin-bottom: 40px; align-items: center; }
   .doc-dateline .marker { width: 8px; height: 8px; background: var(--accent); }
   .doc-hero h1 { font: 500 clamp(44px, 9vw, 88px)/0.96 var(--serif); letter-spacing: -2.4px; margin: 0 0 32px; max-width: 14ch; }
+  .hero-role { font: 11px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin: -16px 0 20px; }
   .lede { font: 22px/1.5 var(--serif); max-width: min(620px, 100%); color: var(--ink-2); margin: 0 0 40px; }
   .byline { font: 11px var(--mono); letter-spacing: 1px; color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: 14px; max-width: 620px; display: flex; flex-wrap: wrap; gap: 24px; }
   .byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
@@ -72,6 +74,7 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   .doc-case h3 { font: 500 clamp(22px, 2.5vw, 30px)/1.1 var(--serif); margin: 0 0 8px; letter-spacing: -0.5px; }
   .doc-case .meta { font: 10px var(--mono); text-transform: uppercase; letter-spacing: 1.8px; color: var(--ink-muted); margin-bottom: 12px; }
   .doc-case .body { font: 15.5px/1.6 var(--serif); color: var(--ink-2); }
+  .project-link { display: inline-block; margin-top: 12px; font: 10px var(--mono); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
   .doc-case .stack { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
   .doc-case .chip { font: 10px var(--mono); border: 1px solid var(--rule); padding: 3px 8px; letter-spacing: 0.5px; color: var(--ink-2); }
   .doc-tl { font: 12px var(--mono); }

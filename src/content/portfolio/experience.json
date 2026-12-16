@@ -3,21 +3,21 @@
     {
       "order": 1,
       "period": "Feb 2025 — Sep 2026",
-      "title": "Backend Developer",
+      "title": "Backend Engineer",
       "company": "Industrial Cloud srl, Torino",
       "current": false
     },
     {
       "order": 2,
       "period": "Oct 2023 — Dec 2024",
-      "title": "Software Development Consultant",
-      "company": "Phi Collective srl, Torino",
+      "title": "Fullstack / Platform Engineer",
+      "company": "Phi Collective Company srl, Torino",
       "current": false
     },
     {
       "order": 3,
       "period": "Jan 2022 — May 2023",
-      "title": "Junior Pipeline Developer",
+      "title": "Pipeline Developer",
       "company": "Alps Studios srl, Torino",
       "current": false
     },

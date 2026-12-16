@@ -30,6 +30,7 @@ collections:
             label: Introduction
             widget: object
             fields:
+              - { name: role, label: Professional title, widget: string }
               - name: dateline
                 label: Dateline items
                 widget: list
@@ -99,6 +100,7 @@ collections:
               - { name: role, label: Role, widget: string }
               - { name: company, label: Company, widget: string }
               - { name: body, label: Description, widget: text }
+              - { name: url, label: Project link, widget: string, required: false }
               - name: stack
                 label: Technologies
                 widget: list

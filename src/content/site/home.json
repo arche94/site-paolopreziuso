@@ -1,7 +1,7 @@
 {
   "name": "Paolo Preziuso",
   "pageTitle": "Paolo Preziuso — Software Engineer",
-  "description": "Full-stack software engineer with 7 years shipping backend, frontend, and platform code — factory-floor MES, SaaS, VFX pipelines, and devops.",
+  "description": "Fullstack engineer with 7+ years taking products from system design to production across SaaS and industrial software, with Python, Node.js, React, and cloud infrastructure.",
   "siteUrl": "https://paolopreziuso.com",
   "logo": "/logo.svg",
   "logoAlt": "PP",
@@ -13,17 +13,22 @@
       "Shipping since 2018",
       "B.S. Computer Science · M.S. AI Engineering (in progress)"
     ],
-    "lede": "Seven years shipping backend, frontend, and platform code in real production: MES and APS on factory floors, jacquard-fabric SaaS, VFX pipeline tools, plus the devops that keeps them running."
+    "lede": "7+ years taking products from system design to production across SaaS and industrial software. Python and Node.js services, React interfaces, and the cloud infrastructure and CI/CD that keep them running.",
+    "role": "Software Engineer"
   },
   "contact": {
     "stack": [
-      "Python · TS · JS · Java · PHP · C/C++",
-      "Node.js · React · Yii2 · Spring",
-      "MongoDB · MySQL · REST · GraphQL",
-      "Docker · Kubernetes · GitHub Actions",
-      "Jupyter · Cursor · Claude"
+      "Python · JavaScript · TypeScript · Java · PHP · C/C++ · Bash",
+      "Node.js · REST APIs · GraphQL · Yii2 · Spring · OpenCMS",
+      "React · HTML/CSS · Pug · Sass",
+      "MongoDB · MySQL",
+      "Docker · Kubernetes · AWS · CI/CD · GitHub Actions · GitFlow",
+      "VS Code · Cursor · Claude Code · IntelliJ IDEA"
     ],
-    "languages": ["Italian — native", "English — fluent"],
+    "languages": [
+      "Italian (native)",
+      "English (fluent)"
+    ],
     "base": "Torino, Italy · CET"
   },
   "socials": [
