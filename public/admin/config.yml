@@ -3,7 +3,7 @@ backend:
   name: github
   repo: arche94/site-paolopreziuso
   branch: main
-  base_url: https://auth.teresameivfx.com
+  base_url: https://auth.paolopreziuso.com
 
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
