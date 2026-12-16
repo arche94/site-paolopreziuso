@@ -8,8 +8,8 @@ import jobs from "../content/portfolio/experience.json";
 import education from "../content/portfolio/education.json";
 
 const site = { ...home, labels: ui.labels };
-const projects = [...work].sort((a, b) => a.order - b.order);
-const timeline = [...jobs, ...education].sort((a, b) => {
+const projects = [...work.items].sort((a, b) => a.order - b.order);
+const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   const yearA = Number(a.period.match(/\d{4}/)?.[0] ?? 0);
   const yearB = Number(b.period.match(/\d{4}/)?.[0] ?? 0);
   return yearB - yearA || a.order - b.order;

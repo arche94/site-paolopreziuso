@@ -1,38 +1,60 @@
-[
-  {
-    "order": 1,
-    "title": "Advanced MES + APS for manufacturing",
-    "period": "2025 — 2026",
-    "role": "Backend developer",
-    "company": "Industrial Cloud, Torino",
-    "body": "Extending a Node.js MES and building a Python APS system used for scheduling and optimization across multiple manufacturing clients. Tuned MongoDB queries to cut a set of long-running operations by 50% and reworked GitFlow + CI/CD so the team could ship changes to production significantly faster. Led the rollout of these changes with the team, refining the process based on real release cycles.",
-    "stack": ["Node.js", "Python", "MongoDB", "CI/CD"]
-  },
-  {
-    "order": 2,
-    "title": "Philoom — jacquard-fabric SaaS",
-    "period": "2023 — 2024",
-    "role": "Development consultant",
-    "company": "Phi Collective, Torino",
-    "body": "Built the initial investor demo in under 2 months. Designed and shipped the first production version with Python and Node.js services orchestrated with Kubernetes on AWS infrastructure and a React frontend. Focused the architecture on being easily extendable for new textile workflows. Started R&D on ML / GenAI to tackle domain-specific pattern and configuration problems.",
-    "stack": ["Python", "Node.js", "React", "Kubernetes", "AWS", "ML"]
-  },
-  {
-    "order": 3,
-    "title": "VFX pipeline tools",
-    "period": "2022 — 2023",
-    "role": "Junior pipeline developer",
-    "company": "Alps Studios, Torino",
-    "body": "Built Python and VEX tools used in production on VFX shows, and extended the studio pipeline to better monitor and manage the render farm. Worked on reducing failed or stalled renders and giving artists quicker feedback when something broke.",
-    "stack": ["Python", "VEX", "Houdini"]
-  },
-  {
-    "order": 4,
-    "title": "Full-stack web & backend",
-    "period": "2019 — 2021",
-    "role": "Full-stack developer",
-    "company": "Inera, Pisa",
-    "body": "Built and maintained sites in HTML/JS/CSS with Pug and Sass on Node.js, and extended PHP (Yii2) and Java (Spring) backends. Handled direct communication with clients on larger projects, turning their needs into scope and incremental deliveries.",
-    "stack": ["Node.js", "PHP/Yii2", "Java/Spring"]
-  }
-]
+{
+  "items": [
+    {
+      "order": 1,
+      "title": "Advanced MES + APS for manufacturing",
+      "period": "2025 — 2026",
+      "role": "Backend developer",
+      "company": "Industrial Cloud, Torino",
+      "body": "Extending a Node.js MES and building a Python APS system used for scheduling and optimization across multiple manufacturing clients. Tuned MongoDB queries to cut a set of long-running operations by 50% and reworked GitFlow + CI/CD so the team could ship changes to production significantly faster. Led the rollout of these changes with the team, refining the process based on real release cycles.",
+      "stack": [
+        "Node.js",
+        "Python",
+        "MongoDB",
+        "CI/CD"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Philoom — jacquard-fabric SaaS",
+      "period": "2023 — 2024",
+      "role": "Development consultant",
+      "company": "Phi Collective, Torino",
+      "body": "Built the initial investor demo in under 2 months. Designed and shipped the first production version with Python and Node.js services orchestrated with Kubernetes on AWS infrastructure and a React frontend. Focused the architecture on being easily extendable for new textile workflows. Started R&D on ML / GenAI to tackle domain-specific pattern and configuration problems.",
+      "stack": [
+        "Python",
+        "Node.js",
+        "React",
+        "Kubernetes",
+        "AWS",
+        "ML"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "VFX pipeline tools",
+      "period": "2022 — 2023",
+      "role": "Junior pipeline developer",
+      "company": "Alps Studios, Torino",
+      "body": "Built Python and VEX tools used in production on VFX shows, and extended the studio pipeline to better monitor and manage the render farm. Worked on reducing failed or stalled renders and giving artists quicker feedback when something broke.",
+      "stack": [
+        "Python",
+        "VEX",
+        "Houdini"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Full-stack web & backend",
+      "period": "2019 — 2021",
+      "role": "Full-stack developer",
+      "company": "Inera, Pisa",
+      "body": "Built and maintained sites in HTML/JS/CSS with Pug and Sass on Node.js, and extended PHP (Yii2) and Java (Spring) backends. Handled direct communication with clients on larger projects, turning their needs into scope and incremental deliveries.",
+      "stack": [
+        "Node.js",
+        "PHP/Yii2",
+        "Java/Spring"
+      ]
+    }
+  ]
+}

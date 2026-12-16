@@ -9,25 +9,20 @@ media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 
 collections:
-  - name: home
-    label: Home & site details
+  - name: site
+    label: Site
     files:
       - name: home
-        label: Home page
-        file: src/content/home/home.yaml
-        format: yaml
+        label: Home
+        file: src/content/site/home.json
+        format: json
         fields:
           - { name: name, label: Name, widget: string }
           - { name: pageTitle, label: Browser title, widget: string }
           - { name: description, label: Search description, widget: text }
           - { name: siteUrl, label: Canonical site URL, widget: string }
           - { name: logo, label: Logo path, widget: string }
-          - {
-              name: logoAlt,
-              label: Logo alternative text,
-              widget: string,
-              required: false,
-            }
+          - { name: logoAlt, label: Logo alternative text, widget: string, required: false }
           - { name: email, label: Email, widget: string }
           - { name: phone, label: Phone, widget: string, required: false }
           - { name: copyright, label: Copyright line, widget: string }
@@ -52,18 +47,71 @@ collections:
                 label: Languages
                 widget: list
                 field: { name: item, label: Language, widget: string }
-              - {
-                  name: base,
-                  label: Location and timezone,
-                  widget: string,
-                  required: false,
-                }
+              - { name: base, label: Location and timezone, widget: string }
           - name: socials
             label: Social links
             widget: list
             fields:
               - { name: label, label: Link label, widget: string }
               - { name: url, label: URL, widget: string }
+
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: experience
+        label: Experience
+        file: src/content/portfolio/experience.json
+        format: json
+        fields:
+          - name: items
+            label: Experience entries
+            label_singular: Experience entry
+            widget: list
+            fields: &timeline_fields
+              - { name: order, label: Display order, widget: number, value_type: int }
+              - { name: period, label: Period, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: company, label: Organization, widget: string }
+              - { name: current, label: Current, widget: boolean, default: false }
+      - name: education
+        label: Education
+        file: src/content/portfolio/education.json
+        format: json
+        fields:
+          - name: items
+            label: Education entries
+            label_singular: Education entry
+            widget: list
+            fields: *timeline_fields
+      - name: projects
+        label: Projects
+        file: src/content/portfolio/projects.json
+        format: json
+        fields:
+          - name: items
+            label: Projects
+            label_singular: Project
+            widget: list
+            fields:
+              - { name: order, label: Display order, widget: number, value_type: int }
+              - { name: title, label: Title, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: company, label: Company, widget: string }
+              - { name: body, label: Description, widget: text }
+              - name: stack
+                label: Technologies
+                widget: list
+                field: { name: item, label: Technology, widget: string }
+
+  - name: ui
+    label: UI
+    files:
+      - name: ui
+        label: UI
+        file: src/content/ui/ui.json
+        format: json
+        fields:
           - name: labels
             label: Visible labels
             widget: object
@@ -80,91 +128,21 @@ collections:
                 label: Work section
                 widget: object
                 fields:
-                  - {
-                      name: sectionNumber,
-                      label: Section number,
-                      widget: string,
-                    }
+                  - { name: sectionNumber, label: Section number, widget: string }
                   - { name: sectionTitle, label: Section title, widget: string }
                   - { name: period, label: Section period, widget: string }
-                  - {
-                      name: itemNumberPrefix,
-                      label: Item number prefix,
-                      widget: string,
-                    }
+                  - { name: itemNumberPrefix, label: Item number prefix, widget: string }
               - name: experience
                 label: Experience section
                 widget: object
                 fields:
-                  - {
-                      name: sectionNumber,
-                      label: Section number,
-                      widget: string,
-                    }
+                  - { name: sectionNumber, label: Section number, widget: string }
                   - { name: sectionTitle, label: Section title, widget: string }
               - name: contact
                 label: Contact section
                 widget: object
                 fields:
                   - { name: stack, label: Technology heading, widget: string }
-                  - {
-                      name: languages,
-                      label: Languages heading,
-                      widget: string,
-                    }
+                  - { name: languages, label: Languages heading, widget: string }
                   - { name: base, label: Location heading, widget: string }
                   - { name: getInTouch, label: Contact heading, widget: string }
-
-  - name: work
-    label: Selected work
-    label_singular: Work item
-    folder: src/content/work
-    extension: yaml
-    format: yaml
-    create: true
-    sortable_fields:
-      - { field: order, label: Display order, default_sort: asc }
-    fields:
-      - {
-          name: order,
-          label: Display order,
-          widget: number,
-          value_type: int,
-          hint: "Use 1 for the newest item; lower numbers appear first.",
-        }
-      - { name: title, label: Title, widget: string }
-      - { name: period, label: Period, widget: string }
-      - { name: role, label: Role, widget: string }
-      - { name: company, label: Company, widget: string }
-      - { name: body, label: Description, widget: text }
-      - name: stack
-        label: Technologies
-        widget: list
-        field: { name: item, label: Technology, widget: string }
-
-  - name: experience
-    label: Experience & education
-    label_singular: Experience or education item
-    folder: src/content/experience
-    extension: yaml
-    format: yaml
-    create: true
-    sortable_fields:
-      - { field: order, label: Display order, default_sort: asc }
-    fields:
-      - {
-          name: order,
-          label: Display order,
-          widget: number,
-          value_type: int,
-          hint: "Use 1 for the newest item; lower numbers appear first.",
-        }
-      - { name: period, label: Period, widget: string }
-      - { name: title, label: Title, widget: string }
-      - { name: company, label: Organization, widget: string }
-      - {
-          name: current,
-          label: Current position,
-          widget: boolean,
-          default: false,
-        }

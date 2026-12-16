@@ -5,7 +5,7 @@
   "siteUrl": "https://paolopreziuso.com",
   "logo": "/logo.svg",
   "logoAlt": "PP",
-  "email": "preziusopao@gmail.com",
+  "email": "contact@paolopreziuso.com",
   "phone": "",
   "copyright": "© Paolo Preziuso · 2026",
   "hero": {
@@ -23,10 +23,7 @@
       "Docker · Kubernetes · GitHub Actions",
       "Jupyter · Cursor · Claude"
     ],
-    "languages": [
-      "Italian — native",
-      "English — fluent"
-    ],
+    "languages": ["Italian — native", "English — fluent"],
     "base": "Torino, Italy · CET"
   },
   "socials": [
