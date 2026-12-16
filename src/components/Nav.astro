@@ -1,24 +1,25 @@
 ---
-import site from "../data/site";
+interface Props { site: { logo: string; logoAlt: string; name: string; labels: { nav: { home: string; work: string; experience: string; contact: string } } } }
+const { site } = Astro.props;
 ---
 
 <header class="site-chrome">
   <a href="#index" class="logo-mark">
-    <img src={site.logo} alt="PP" width="26" height="26" />
+    <img src={site.logo} alt={site.logoAlt} width="26" height="26" />
     <span class="name">{site.name}</span>
   </a>
-  <button id="nav-toggle" class="md:hidden ml-auto p-2 text-ink" aria-label="Toggle navigation">
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
     <svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true">
       <rect y="0" width="20" height="2"/>
       <rect y="7" width="20" height="2"/>
       <rect y="14" width="20" height="2"/>
     </svg>
   </button>
-  <nav id="nav-menu" class="nav hidden md:flex">
-    <a href="#index">Home</a>
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+  <nav id="nav-menu" class="nav">
+    <a href="#index">{site.labels.nav.home}</a>
+    <a href="#work">{site.labels.nav.work}</a>
+    <a href="#experience">{site.labels.nav.experience}</a>
+    <a href="#contact">{site.labels.nav.contact}</a>
   </nav>
 </header>
 
@@ -26,9 +27,9 @@ import site from "../data/site";
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');
   toggle.addEventListener('click', () => {
-    menu.classList.toggle('hidden');
-    menu.classList.toggle('flex');
-    menu.classList.toggle('flex-col');
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('is-open', !expanded);
   });
 </script>
 
@@ -63,9 +64,11 @@ import site from "../data/site";
     font-weight: 500;
   }
   .nav {
+    display: flex;
     gap: 24px;
     margin-left: 28px;
   }
+  .nav-toggle { display: none; border: 0; background: transparent; color: var(--ink); padding: 8px; margin-left: auto; }
   .nav a {
     font-family: var(--mono);
     font-size: 11px;
@@ -78,10 +81,14 @@ import site from "../data/site";
     color: var(--ink);
   }
   @media (max-width: 767px) {
+    .nav-toggle { display: inline-flex; }
     .nav {
+      display: none;
       margin-left: 0;
       width: 100%;
       padding: 8px 0 12px;
+      flex-direction: column;
     }
+    .nav.is-open { display: flex; }
   }
 </style>
