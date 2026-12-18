@@ -6,7 +6,15 @@
       "role": "Backend Engineer",
       "company": "Industrial Cloud, Torino",
       "body": "Industrial Cloud's system for factory monitoring and production management, plus an APS system that optimizes production across 3+ industries. Led backend development in Node.js and designed the APS in Python. Achieved 50% faster MongoDB operations, 30% shorter time-to-production, and 40% better economic evaluation accuracy.",
-      "stack": ["Node.js", "Python", "MongoDB", "GitHub Actions", "GitFlow"]
+      "url": "",
+      "stack": [
+        "Node.js",
+        "Python",
+        "MongoDB",
+        "GitHub Actions",
+        "GitFlow"
+      ],
+      "order": 0
     },
     {
       "title": "Philoom, jacquard fabric manufacturing SaaS",
@@ -14,7 +22,31 @@
       "role": "Fullstack / Platform Engineer",
       "company": "Phi Collective, Torino",
       "body": "A platform for jacquard fabric manufacturing, taken from investor demo to production in about 5 months. Delivered the demo in under 2 months, then architected and shipped 7 Python and Node.js microservices on Kubernetes in 3. Wrote the core automation algorithms, contributed to the React frontend, and operated production on AWS. Also researched ML and GenAI for domain-specific problems.",
-      "stack": ["Python", "Node.js", "React", "Kubernetes", "AWS", "ML/GenAI"]
+      "url": "",
+      "stack": [
+        "Python",
+        "Node.js",
+        "React",
+        "Kubernetes",
+        "AWS",
+        "ML/GenAI"
+      ],
+      "order": null
+    },
+    {
+      "title": "Teresa Mei: VFX Portfolio Website",
+      "period": "Dec 2026",
+      "role": "Client project",
+      "company": "Freelance",
+      "body": "A portfolio website for Teresa Mei, FX Artist & 3D Generalist. Teresa designed the pages, and I built the website and infrastructure. The goals were simple: let her update her own content without touching code, keep running costs low, and follow her design instead of squeezing it into a template. Built with Astro, Sveltia CMS and Cloudflare Workers.",
+      "url": "https://www.teresameivfx.com/",
+      "stack": [
+        "TypeScript",
+        "Astro",
+        "SveltiaCMS",
+        "Cloudflare"
+      ],
+      "order": null
     },
     {
       "title": "Augmented reality prototypes and virtual exhibitions",
@@ -22,7 +54,14 @@
       "role": "Developer / thesis project",
       "company": "Inera and University of Pisa",
       "body": "An iOS app for virtual exhibitions that places virtual objects in real spaces and shares exhibition maps across devices. Developed a Unity app that uses ARKit and ARCore to place 3D objects in real spaces, and a backend that stores exhibition maps and synchronizes them across devices.",
-      "stack": ["Unity", "C#", "iOS", "Augmented reality"]
+      "url": "",
+      "stack": [
+        "Unity",
+        "C#",
+        "iOS",
+        "Augmented reality"
+      ],
+      "order": null
     },
     {
       "title": "Dark Souls Notifications",
@@ -30,8 +69,14 @@
       "role": "Open-source project",
       "company": "Independent",
       "body": "A browser extension that turns GitHub pull request merges and Jira task closures into Dark Souls-inspired notifications, with themed visuals and sound. Built the extension, including the event handling for both services and its cross-browser support. Works on Edge 143+, Chrome 143+ and Opera 125+.",
-      "stack": ["Browser extension", "GitHub", "Jira", "Cross-browser"],
-      "url": "https://github.com/arche94/dark-souls-notifications"
+      "url": "https://github.com/arche94/dark-souls-notifications",
+      "stack": [
+        "Browser extension",
+        "GitHub",
+        "Jira",
+        "Cross-browser"
+      ],
+      "order": null
     },
     {
       "title": "Machine learning and algorithms projects",
@@ -39,7 +84,14 @@
       "role": "Academic projects",
       "company": "University of Pisa",
       "body": "Three standalone projects: house price prediction models, a Voronoi diagram generator, and a CRM application. Compared Ridge, Lasso and ElasticNet using cross-validation, implemented Fortune's algorithm in Python, and built the CRM in C++ for a high-performance programming course.",
-      "stack": ["Python", "Machine learning", "C++", "Algorithms"]
+      "url": "",
+      "stack": [
+        "Python",
+        "Machine learning",
+        "C++",
+        "Algorithms"
+      ],
+      "order": null
     }
   ]
 }
