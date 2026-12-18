@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "name": "Languages",
+      "skills": ["Python", "JavaScript", "TypeScript", "Java", "PHP", "C/C++", "Bash"]
+    },
+    {
+      "name": "Backend",
+      "skills": ["Node.js", "REST APIs", "GraphQL", "Yii2", "Spring", "OpenCMS"]
+    },
+    {
+      "name": "Frontend",
+      "skills": ["React", "HTML/CSS", "Pug", "Sass"]
+    },
+    {
+      "name": "Databases",
+      "skills": ["MongoDB", "MySQL"]
+    },
+    {
+      "name": "DevOps & Cloud",
+      "skills": ["Docker", "Kubernetes", "AWS", "CI/CD", "GitHub Actions", "GitFlow"]
+    },
+    {
+      "name": "Tools",
+      "skills": ["VS Code", "Cursor", "Claude Code", "IntelliJ IDEA"]
+    }
+  ]
+}

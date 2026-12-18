@@ -1,26 +1,27 @@
 {
   "labels": {
     "nav": {
-      "home": "Home",
       "work": "Work",
       "experience": "Experience",
-      "contact": "Contact"
+      "contact": "Contacts",
+      "stack": "Stack"
     },
     "work": {
-      "sectionNumber": "§ 01",
-      "sectionTitle": "Selected work",
+      "sectionTitle": "Projects",
       "period": "2018 — 2026",
       "itemNumberPrefix": "N°"
     },
     "experience": {
-      "sectionNumber": "§ 02",
-      "sectionTitle": "Experience & education"
+      "sectionTitle": "Experience and Education"
     },
     "contact": {
-      "stack": "Stack",
       "languages": "Languages",
       "base": "Base",
-      "getInTouch": "Get in touch"
+      "sectionTitle": "Contacts",
+      "prompt": "Have a project in mind? Get in touch."
+    },
+    "stack": {
+      "sectionTitle": "Stack"
     }
   }
 }

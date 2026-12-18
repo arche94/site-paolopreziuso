@@ -17,14 +17,6 @@
     "role": "Software Engineer"
   },
   "contact": {
-    "stack": [
-      "Python · JavaScript · TypeScript · Java · PHP · C/C++ · Bash",
-      "Node.js · REST APIs · GraphQL · Yii2 · Spring · OpenCMS",
-      "React · HTML/CSS · Pug · Sass",
-      "MongoDB · MySQL",
-      "Docker · Kubernetes · AWS · CI/CD · GitHub Actions · GitFlow",
-      "VS Code · Cursor · Claude Code · IntelliJ IDEA"
-    ],
     "languages": [
       "Italian (native)",
       "English (fluent)"

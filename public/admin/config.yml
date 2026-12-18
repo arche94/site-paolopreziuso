@@ -22,7 +22,12 @@ collections:
           - { name: description, label: Search description, widget: text }
           - { name: siteUrl, label: Canonical site URL, widget: string }
           - { name: logo, label: Logo path, widget: string }
-          - { name: logoAlt, label: Logo alternative text, widget: string, required: false }
+          - {
+              name: logoAlt,
+              label: Logo alternative text,
+              widget: string,
+              required: false,
+            }
           - { name: email, label: Email, widget: string }
           - { name: phone, label: Phone, widget: string, required: false }
           - { name: copyright, label: Copyright line, widget: string }
@@ -40,10 +45,6 @@ collections:
             label: Contact details
             widget: object
             fields:
-              - name: stack
-                label: Technology lines
-                widget: list
-                field: { name: item, label: Line, widget: string }
               - name: languages
                 label: Languages
                 widget: list
@@ -59,6 +60,21 @@ collections:
   - name: portfolio
     label: Portfolio
     files:
+      - name: stack
+        label: Stack
+        file: src/content/portfolio/stack.json
+        format: json
+        fields:
+          - name: items
+            label: Skill sections
+            label_singular: Skill section
+            widget: list
+            fields:
+              - { name: name, label: Section name, widget: string }
+              - name: skills
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
       - name: experience
         label: Experience
         file: src/content/portfolio/experience.json
@@ -69,11 +85,21 @@ collections:
             label_singular: Experience entry
             widget: list
             fields: &timeline_fields
-              - { name: order, label: Display order, widget: number, value_type: int }
+              - {
+                  name: order,
+                  label: Display order,
+                  widget: number,
+                  value_type: int,
+                }
               - { name: period, label: Period, widget: string }
               - { name: title, label: Title, widget: string }
               - { name: company, label: Organization, widget: string }
-              - { name: current, label: Current, widget: boolean, default: false }
+              - {
+                  name: current,
+                  label: Current,
+                  widget: boolean,
+                  default: false,
+                }
       - name: education
         label: Education
         file: src/content/portfolio/education.json
@@ -94,13 +120,23 @@ collections:
             label_singular: Project
             widget: list
             fields:
-              - { name: order, label: Display order, widget: number, value_type: int }
+              - {
+                  name: order,
+                  label: Display order,
+                  widget: number,
+                  value_type: int,
+                }
               - { name: title, label: Title, widget: string }
               - { name: period, label: Period, widget: string }
               - { name: role, label: Role, widget: string }
               - { name: company, label: Company, widget: string }
               - { name: body, label: Description, widget: text }
-              - { name: url, label: Project link, widget: string, required: false }
+              - {
+                  name: url,
+                  label: Project link,
+                  widget: string,
+                  required: false,
+                }
               - name: stack
                 label: Technologies
                 widget: list
@@ -122,7 +158,7 @@ collections:
                 label: Navigation
                 widget: object
                 fields:
-                  - { name: home, label: Home link, widget: string }
+                  - { name: stack, label: Stack link, widget: string }
                   - { name: work, label: Work link, widget: string }
                   - { name: experience, label: Experience link, widget: string }
                   - { name: contact, label: Contact link, widget: string }
@@ -130,21 +166,32 @@ collections:
                 label: Work section
                 widget: object
                 fields:
-                  - { name: sectionNumber, label: Section number, widget: string }
                   - { name: sectionTitle, label: Section title, widget: string }
                   - { name: period, label: Section period, widget: string }
-                  - { name: itemNumberPrefix, label: Item number prefix, widget: string }
+                  - {
+                      name: itemNumberPrefix,
+                      label: Item number prefix,
+                      widget: string,
+                    }
               - name: experience
                 label: Experience section
                 widget: object
                 fields:
-                  - { name: sectionNumber, label: Section number, widget: string }
                   - { name: sectionTitle, label: Section title, widget: string }
               - name: contact
                 label: Contact section
                 widget: object
                 fields:
-                  - { name: stack, label: Technology heading, widget: string }
-                  - { name: languages, label: Languages heading, widget: string }
+                  - { name: sectionTitle, label: Section title, widget: string }
+                  - { name: prompt, label: Contact prompt, widget: string }
+                  - {
+                      name: languages,
+                      label: Languages heading,
+                      widget: string,
+                    }
                   - { name: base, label: Location heading, widget: string }
-                  - { name: getInTouch, label: Contact heading, widget: string }
+              - name: stack
+                label: Stack section
+                widget: object
+                fields:
+                  - { name: sectionTitle, label: Section title, widget: string }
