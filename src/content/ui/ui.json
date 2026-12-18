@@ -1,10 +1,10 @@
 {
   "labels": {
     "nav": {
-      "work": "Work",
+      "stack": "Stack",
+      "work": "Projects",
       "experience": "Experience",
-      "contact": "Contacts",
-      "stack": "Stack"
+      "contact": "Contacts"
     },
     "work": {
       "sectionTitle": "Projects"
