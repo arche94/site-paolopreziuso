@@ -3,14 +3,13 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import home from "../content/site/home.json";
 import ui from "../content/ui/ui.json";
+import stack from "../content/portfolio/stack.json";
 import work from "../content/portfolio/projects.json";
 import jobs from "../content/portfolio/experience.json";
 import education from "../content/portfolio/education.json";
 
 const site = { ...home, labels: ui.labels };
-const projects = [...work.items].sort(
-  (a, b) => work.items.indexOf(a) - work.items.indexOf(b),
-);
+const projects = work.items;
 const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   const yearA = Number(a.period.match(/\d{4}/)?.[0] ?? 0);
   const yearB = Number(b.period.match(/\d{4}/)?.[0] ?? 0);
@@ -22,390 +21,346 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   title={site.pageTitle}
   description={site.description}
   canonicalUrl={site.siteUrl}
-  logo={site.logo}
 >
   <Nav site={site} />
   <main class="page-main">
-    <section class="doc-hero" id="index">
-      <div class="mark-big" aria-hidden="true">
-        <img src={site.logo} alt="" width="360" height="360" />
+    <header class="hero" id="top">
+      <h1>
+        {site.name.split(" ")[0]}
+        <br />
+        {site.name.split(" ").slice(1).join(" ")}
+      </h1>
+      <div class="hero-details">
+        <p class="hero-role">{site.hero.role}</p>
+        <p class="lede">{site.hero.lede}</p>
       </div>
-      <div class="doc-dateline">
-        <span class="marker"></span>
-        {site.hero.dateline.map((item) => (
-          <span>{item}</span>
+    </header>
+
+    <section
+      class="page-section stack-section"
+      id="stack"
+      aria-labelledby="stack-title"
+    >
+      <h2 id="stack-title">{site.labels.stack.sectionTitle}</h2>
+      <div class="skill-list">
+        {stack.items.map((group, i) => (
+          <div class:list={["skill-row", i === 0 && "first"]}>
+            <h3>{group.name}</h3>
+            <p>{group.skills.join(" · ")}</p>
+          </div>
         ))}
-      </div>
-      <h1>{site.name}</h1>
-      <p class="hero-role">{site.hero.role}</p>
-      <p class="lede">{site.hero.lede}</p>
-      <div class="byline">
-        <span>{site.name}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        {site.phone && <span>{site.phone}</span>}
       </div>
     </section>
-    <div class="content-columns">
-      <section id="work">
-        <div class="doc-section-label">
-          <span class="num">{site.labels.work.sectionNumber}</span>
-          {site.labels.work.sectionTitle} &middot; {site.labels.work.period}
-        </div>
+
+    <section
+      class="page-section work-section"
+      id="work"
+      aria-labelledby="work-title"
+    >
+      <h2 id="work-title">{site.labels.work.sectionTitle}</h2>
+      <div class="project-list">
         {projects.map((item, i) => (
-          <article class="doc-case">
-            <div class="idx">
-              {site.labels.work.itemNumberPrefix}&nbsp;
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div>
-              <h3>{item.title}</h3>
-              <div class="meta">
-                {item.period} &middot; {item.role} &middot; {item.company}
-              </div>
-              <div class="body">{item.body}</div>
-              {item.url && (
-                <a
-                  class="project-link"
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View project ↗
-                </a>
-              )}
-            </div>
-            <div class="stack">
-              {item.stack.map((tag) => (
-                <span class="chip">{tag}</span>
-              ))}
-            </div>
+          <article class:list={["project-card", i === 0 && "first"]}>
+            <h3>{item.title}</h3>
+            <p class="project-meta">{item.stack.join(", ")}</p>
+            <p class="project-body">{item.body}</p>
+            {item.url && (
+              <a
+                class="project-link"
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View project <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         ))}
-      </section>
-      <section id="experience">
-        <div class="doc-section-label">
-          <span class="num">{site.labels.experience.sectionNumber}</span>
-          {site.labels.experience.sectionTitle}
-        </div>
-        <div class="doc-tl">
-          {timeline.map((entry) => (
-            <>
-              <div class="yr">{entry.period}</div>
-              <div class={`ev${entry.current ? " now" : ""}`}>
-                <b>{entry.title}</b> &mdash; {entry.company}
-              </div>
-            </>
-          ))}
-        </div>
-      </section>
-    </div>
-    <section id="contact">
-      <div class="doc-foot">
-        <div>
-          <h4>{site.labels.contact.stack}</h4>
-          <div class="block">
-            {site.contact.stack.map((line, i) => (
-              <>
-                {line}
-                {i < site.contact.stack.length - 1 && <br />}
-              </>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h4>{site.labels.contact.languages}</h4>
-          <div class="block">
-            {site.contact.languages.map((line, i) => (
-              <>
-                {line}
-                {i < site.contact.languages.length - 1 && <br />}
-              </>
-            ))}
-          </div>
-          <h4 class="mt">{site.labels.contact.base}</h4>
-          <div class="block">{site.contact.base}</div>
-        </div>
-        <div>
-          <h4>{site.labels.contact.getInTouch}</h4>
-          <div class="block">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <br />
-            {site.phone && (
-              <>
-                {site.phone}
-                <br />
-              </>
-            )}
-            {site.socials.map((social, i) => (
-              <>
-                {i > 0 && " · "}
-                <a href={social.url}>{social.label}</a>
-              </>
-            ))}
-          </div>
-          <div class="sig">
-            <img src={site.logo} alt={site.logoAlt} width="20" height="20" />
-            <span>{site.copyright}</span>
-          </div>
-        </div>
+      </div>
+      <button
+        class="show-more"
+        id="projects-toggle"
+        type="button"
+        aria-expanded="false"
+        hidden
+      >
+        Show more
+      </button>
+    </section>
+
+    <section
+      class="page-section experience-section"
+      id="experience"
+      aria-labelledby="experience-title"
+    >
+      <h2 id="experience-title">{site.labels.experience.sectionTitle}</h2>
+      <div class="timeline">
+        {timeline.map((entry, i) => (
+          <article
+            class:list={[
+              "timeline-row",
+              i === 0 && "first",
+              entry.current && "current",
+            ]}
+          >
+            <p class="period">{entry.period}</p>
+            <h3>{entry.title}</h3>
+            <p class="organization">{entry.company}</p>
+          </article>
+        ))}
       </div>
     </section>
   </main>
+
+  <footer class="contact-section" id="contact">
+    <div class="contact-inner">
+      <h2>{site.labels.contact.sectionTitle}</h2>
+      <p class="contact-prompt">{site.labels.contact.prompt}</p>
+      <div class="contact-links">
+        <a class="email-link" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+        <div class="social-links">
+          {site.socials.map((social) => (
+            <a href={social.url} target="_blank" rel="noreferrer">
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
 </Base>
 
+<script>
+  const projectCards = Array.from(
+    document.querySelectorAll<HTMLElement>(".project-card"),
+  );
+  const projectToggle =
+    document.querySelector<HTMLButtonElement>("#projects-toggle");
+  if (projectToggle && projectCards.length > 3) {
+    projectCards.slice(3).forEach((card) => {
+      card.hidden = true;
+    });
+    projectToggle.hidden = false;
+    projectToggle.addEventListener("click", () => {
+      const expanded = projectToggle.getAttribute("aria-expanded") === "true";
+      projectToggle.setAttribute("aria-expanded", String(!expanded));
+      projectToggle.textContent = expanded ? "Show more" : "Show less";
+      projectCards.slice(3).forEach((card) => {
+        card.hidden = expanded;
+      });
+    });
+  }
+</script>
+
 <style>
-  .doc-hero {
-    padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px);
-    border-bottom: 1px solid var(--ink);
-    position: relative;
+  .hero {
+    padding: 96px 0;
   }
-  .mark-big {
-    position: absolute;
-    right: 0;
-    top: 80px;
-    opacity: 0.08;
-    pointer-events: none;
+  .hero h1 {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: clamp(4rem, 14vw, 11.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
   }
-  .doc-dateline {
-    font: 10px var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 2.4px;
-    color: var(--ink-muted);
-    display: flex;
+  .hero-details {
+    display: grid;
+    justify-items: start;
     gap: 24px;
-    margin-bottom: 40px;
-    align-items: center;
-  }
-  .doc-dateline .marker {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-  }
-  .doc-hero h1 {
-    font: 500 clamp(44px, 9vw, 88px)/0.96 var(--serif);
-    letter-spacing: -2.4px;
-    margin: 0 0 32px;
-    max-width: 14ch;
+    margin-top: 24px;
   }
   .hero-role {
-    font: 11px var(--mono);
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    margin: 0;
     color: var(--accent);
-    margin: -16px 0 20px;
-  }
-  .lede {
-    font: 22px/1.5 var(--serif);
-    max-width: min(620px, 100%);
-    color: var(--ink-2);
-    margin: 0 0 40px;
-  }
-  .byline {
-    font: 11px var(--mono);
-    letter-spacing: 1px;
-    color: var(--ink-muted);
-    border-top: 1px solid var(--rule);
-    padding-top: 14px;
-    max-width: 620px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  .byline a {
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  .byline a:hover {
-    border-bottom-color: var(--accent);
-  }
-  .doc-section-label {
-    font: 11px var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    color: var(--ink-muted);
-    padding: 64px 0 24px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .doc-section-label::before {
-    content: "";
-    width: 36px;
-    height: 1.5px;
-    background: var(--accent);
-  }
-  .doc-section-label .num {
-    color: var(--ink);
-    margin-right: 6px;
+    font-size: clamp(1.875rem, 5vw, 3.75rem);
+    line-height: 1.15;
     font-weight: 500;
   }
-  .doc-case {
-    padding: 32px 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: start;
-    display: grid;
-    gap: 12px;
+  .lede {
+    max-width: 560px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
   }
-  .doc-case:last-child {
-    border-bottom: none;
+  .page-section {
+    padding-bottom: clamp(88px, 10vw, 144px);
   }
-  .doc-case .idx {
-    font: 12px var(--mono);
-    color: var(--ink-muted);
-    letter-spacing: 1px;
-    padding-top: 6px;
-  }
-  .doc-case h3 {
-    font: 500 clamp(22px, 2.5vw, 30px)/1.1 var(--serif);
+  .page-section h2,
+  .contact-inner > h2 {
     margin: 0 0 8px;
-    letter-spacing: -0.5px;
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
   }
-  .doc-case .meta {
-    font: 10px var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    color: var(--ink-muted);
-    margin-bottom: 12px;
+  .skill-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.28fr) minmax(0, 1fr);
+    gap: 12px 40px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
   }
-  .doc-case .body {
-    font: 15.5px/1.6 var(--serif);
-    color: var(--ink-2);
+  .skill-row.first,
+  .project-card.first,
+  .timeline-row.first {
+    border-top: 2px solid var(--ink-2);
+  }
+  .skill-row h3 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .skill-row p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .project-card {
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .project-card h3 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .project-meta {
+    margin: 5px 0 10px;
+    color: var(--accent);
+    line-height: 1.5;
+  }
+  .project-body {
+    max-width: 900px;
+    line-height: 1.65;
   }
   .project-link {
     display: inline-block;
     margin-top: 12px;
-    font: 10px var(--mono);
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-  }
-  .doc-case .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 6px;
-  }
-  .doc-case .chip {
-    font: 10px var(--mono);
-    border: 1px solid var(--rule);
-    padding: 3px 8px;
-    letter-spacing: 0.5px;
     color: var(--ink-2);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
   }
-  .doc-tl {
-    font: 12px var(--mono);
-  }
-  .doc-tl .yr,
-  .doc-tl .ev {
-    padding: 6px 0;
-    border-top: 1px dashed var(--rule);
-  }
-  .doc-tl .yr {
-    color: var(--ink-muted);
-  }
-  .doc-tl .ev {
+  .show-more {
+    display: block;
+    margin: 16px 0 0 auto;
+    min-height: 48px;
+    padding: 9px 22px;
+    border: 1px solid var(--ink-2);
+    background: transparent;
     color: var(--ink-2);
+    font: inherit;
+    cursor: pointer;
   }
-  .doc-tl .ev b {
-    color: var(--ink);
-    font-weight: 500;
+  .show-more:hover {
+    background: var(--ink-2);
+    color: var(--paper);
   }
-  .doc-tl .ev.now b {
+  .show-more:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.28fr) minmax(0, 0.5fr) minmax(
+        0,
+        0.4fr
+      );
+    gap: 12px 40px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .timeline-row p,
+  .timeline-row h3 {
+    margin: 0;
+  }
+  .timeline-row .period {
     color: var(--accent);
   }
-  .doc-foot {
-    padding: 64px 0 0;
-    margin-top: 32px;
-    border-top: 1.5px solid var(--ink);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .timeline-row h3 {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 500;
   }
-  .doc-foot h4 {
-    font: 500 10px var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 2.2px;
-    color: var(--ink-muted);
-    margin: 0 0 14px;
+  .timeline-row.current h3 {
+    color: var(--accent);
   }
-  .doc-foot h4.mt {
-    margin-top: 28px;
+  .contact-section {
+    border-top: 2px solid var(--accent);
+    background: var(--paper);
   }
-  .doc-foot .block {
-    font: 12px/1.9 var(--mono);
-    color: var(--ink-2);
+  .contact-inner {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 56px 24px 80px;
   }
-  .doc-foot .block a {
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
+  .contact-inner > h2 {
+    margin-bottom: 32px;
   }
-  .sig {
+  .contact-prompt {
+    margin: 0 0 24px;
+  }
+  .contact-links {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 18px;
-    color: var(--ink-muted);
-    font: 10px var(--mono);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 20px 40px;
   }
-  .sig img {
-    display: block;
-    opacity: 0.5;
+  .email-link {
+    color: var(--accent);
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 640px) {
-    .doc-foot {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: 1.25rem;
+    margin-left: auto;
   }
-  @media (min-width: 768px) {
-    .doc-case {
-      grid-template-columns: 72px minmax(0, 1fr) 260px;
-      gap: 36px;
-    }
-    .doc-case .stack {
-      justify-content: flex-end;
-    }
-    .doc-tl {
-      display: grid;
-      grid-template-columns: 120px minmax(0, 1fr);
-      column-gap: 20px;
-    }
-    .doc-foot {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 48px;
-    }
+  .social-links a {
+    color: var(--accent);
+    text-decoration: none;
   }
-  @media (max-width: 767px) {
-    .mark-big {
-      display: none;
+  .social-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 700px) {
+    .hero {
+      padding: 64px 0 80px;
     }
-    .doc-dateline {
+    .hero h1 {
+      font-size: clamp(3rem, 14vw, 7rem);
+    }
+    .skill-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .timeline-row:not(.first) {
+      padding-top: 20px;
+    }
+    .contact-links {
+      flex-direction: column;
+      align-items: flex-start;
       gap: 12px;
-      flex-wrap: wrap;
     }
-    .doc-section-label {
-      padding-top: 40px;
-      flex-wrap: wrap;
-    }
-    .doc-section-label::before {
-      width: 12px;
-    }
-    .doc-tl .ev {
-      border-top: none;
-      padding-top: 0;
-    }
-    .doc-tl .yr {
-      padding-bottom: 4px;
-      margin-top: 16px;
-    }
-    .doc-tl .yr:first-child {
-      margin-top: 0;
-    }
-    .doc-foot {
-      padding-top: 40px;
+    .social-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-left: 0;
     }
   }
 </style>

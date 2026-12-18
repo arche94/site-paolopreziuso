@@ -1,11 +1,8 @@
 ---
 interface Props {
   site: {
-    logo: string;
-    logoAlt: string;
-    name: string;
     labels: {
-      nav: { home: string; work: string; experience: string; contact: string };
+      nav: { stack: string; work: string; experience: string; contact: string };
     };
   };
 }
@@ -13,34 +10,28 @@ const { site } = Astro.props;
 ---
 
 <header class="site-chrome">
-  <a href="#index" class="logo-mark">
-    <img src={site.logo} alt={site.logoAlt} width="26" height="26" />
-    <span class="name">{site.name}</span>
-  </a>
-  <button
-    id="nav-toggle"
-    class="nav-toggle"
-    aria-label="Toggle navigation"
-    aria-expanded="false"
-  >
-    <svg
-      width="20"
-      height="16"
-      viewBox="0 0 20 16"
-      fill="currentColor"
-      aria-hidden="true"
+  <div class="site-chrome-inner">
+    <a href="#top" class="logo-mark" aria-label="Paolo Preziuso, top of page">PP</a>
+    <button
+      id="nav-toggle"
+      class="nav-toggle"
+      aria-label="Toggle navigation"
+      aria-controls="nav-menu"
+      aria-expanded="false"
     >
-      <rect y="0" width="20" height="2" />
-      <rect y="7" width="20" height="2" />
-      <rect y="14" width="20" height="2" />
-    </svg>
-  </button>
-  <nav id="nav-menu" class="nav">
-    <a href="#index">{site.labels.nav.home}</a>
-    <a href="#work">{site.labels.nav.work}</a>
-    <a href="#experience">{site.labels.nav.experience}</a>
-    <a href="#contact">{site.labels.nav.contact}</a>
-  </nav>
+      <svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true">
+        <rect y="0" width="20" height="2" />
+        <rect y="7" width="20" height="2" />
+        <rect y="14" width="20" height="2" />
+      </svg>
+    </button>
+    <nav id="nav-menu" class="nav" aria-label="Main navigation">
+      <a href="#stack">{site.labels.nav.stack}</a>
+      <a href="#work">{site.labels.nav.work}</a>
+      <a href="#experience">{site.labels.nav.experience}</a>
+      <a href="#contact">{site.labels.nav.contact}</a>
+    </nav>
+  </div>
 </header>
 
 <script>
@@ -52,6 +43,12 @@ const { site } = Astro.props;
       toggle.setAttribute("aria-expanded", String(!expanded));
       menu.classList.toggle("is-open", !expanded);
     });
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        menu.classList.remove("is-open");
+      });
+    });
   }
 </script>
 
@@ -60,68 +57,62 @@ const { site } = Astro.props;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    background: var(--nav-bg);
+    color: #fff;
+  }
+  .site-chrome-inner {
+    position: relative;
+    width: min(100% - 40px, 1180px);
+    min-height: 56px;
+    margin-inline: auto;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 14px 32px;
+    justify-content: space-between;
+    gap: 24px;
   }
   .logo-mark {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 1;
     text-decoration: none;
   }
-  .logo-mark img {
-    display: block;
+  .nav { display: flex; align-items: center; gap: clamp(20px, 3.2vw, 44px); }
+  .nav a {
+    color: #fff;
+    font-size: 0.95rem;
+    text-decoration: none;
   }
-  .logo-mark .name {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-  .nav {
-    display: flex;
-    gap: 24px;
-    margin-left: 28px;
-  }
+  .nav a:hover { color: #f0a68d; }
   .nav-toggle {
     display: none;
     border: 0;
     background: transparent;
-    color: var(--ink);
-    padding: 8px;
-    margin-left: auto;
+    color: #fff;
+    padding: 10px;
+    margin-right: -10px;
+    cursor: pointer;
   }
-  .nav a {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    color: var(--ink-muted);
-    text-decoration: none;
-  }
-  .nav a:hover {
-    color: var(--ink);
-  }
-  @media (max-width: 767px) {
-    .nav-toggle {
-      display: inline-flex;
-    }
+  .nav-toggle:focus-visible,
+  .nav a:focus-visible,
+  .logo-mark:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (max-width: 700px) {
+    .site-chrome-inner { flex-wrap: wrap; }
+    .nav-toggle { display: inline-flex; }
     .nav {
+      position: absolute;
+      top: 100%;
+      left: -20px;
       display: none;
-      margin-left: 0;
-      width: 100%;
-      padding: 8px 0 12px;
+      width: calc(100% + 40px);
+      padding: 8px 20px 16px;
       flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      background: var(--nav-bg);
     }
-    .nav.is-open {
-      display: flex;
-    }
+    .nav.is-open { display: flex; }
+    .nav a { width: 100%; padding: 10px 0; }
   }
 </style>
