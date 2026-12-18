@@ -5,55 +5,32 @@
       "period": "2025–2026",
       "role": "Backend Engineer",
       "company": "Industrial Cloud, Torino",
-      "body": "Owned backend development and platform evolution for AgileFactory, Industrial Cloud’s Node.js manufacturing execution system for factory monitoring and production management, and architected a Python APS system that optimizes production across 3+ industries. Cut execution time for critical MongoDB operations by 50%, reduced time-to-production by 30% with streamlined GitHub Actions pipelines, improved economic evaluation accuracy by 40%, and led company-wide GitFlow adoption while mentoring a junior developer.",
-      "stack": [
-        "Node.js",
-        "Python",
-        "MongoDB",
-        "GitHub Actions",
-        "GitFlow"
-      ]
+      "body": "Industrial Cloud's system for factory monitoring and production management, plus an APS system that optimizes production across 3+ industries. Led backend development in Node.js and designed the APS in Python. Achieved 50% faster MongoDB operations, 30% shorter time-to-production, and 40% better economic evaluation accuracy.",
+      "stack": ["Node.js", "Python", "MongoDB", "GitHub Actions", "GitFlow"]
     },
     {
       "title": "Philoom, jacquard fabric manufacturing SaaS",
       "period": "2023–2024",
       "role": "Fullstack / Platform Engineer",
       "company": "Phi Collective, Torino",
-      "body": "Took a platform for jacquard textile workflows from investor demo to production. Delivered the demo in under 2 months, then architected and shipped 7 Python and Node.js microservices on Kubernetes in 3 months. Contributed to the React frontend, built core manufacturing automation algorithms, operated production services on AWS, and researched ML and generative AI for domain-specific problems.",
-      "stack": [
-        "Python",
-        "Node.js",
-        "React",
-        "Kubernetes",
-        "AWS",
-        "ML/GenAI"
-      ]
+      "body": "A platform for jacquard fabric manufacturing, taken from investor demo to production in about 5 months. Delivered the demo in under 2 months, then architected and shipped 7 Python and Node.js microservices on Kubernetes in 3. Wrote the core automation algorithms, contributed to the React frontend, and operated production on AWS. Also researched ML and GenAI for domain-specific problems.",
+      "stack": ["Python", "Node.js", "React", "Kubernetes", "AWS", "ML/GenAI"]
     },
     {
       "title": "Augmented reality prototypes and virtual exhibitions",
       "period": "2018–2019",
       "role": "Developer / thesis project",
       "company": "Inera and University of Pisa",
-      "body": "Scoped and iterated on an iOS augmented reality prototype with a client during an internship. For a thesis project, built an iOS prototype for placing virtual objects in real spaces and sharing exhibition maps across devices.",
-      "stack": [
-        "Unity",
-        "C#",
-        "iOS",
-        "Augmented reality"
-      ]
+      "body": "An iOS app for virtual exhibitions that places virtual objects in real spaces and shares exhibition maps across devices. Developed a Unity app that uses ARKit and ARCore to place 3D objects in real spaces, and a backend that stores exhibition maps and synchronizes them across devices.",
+      "stack": ["Unity", "C#", "iOS", "Augmented reality"]
     },
     {
       "title": "Dark Souls Notifications",
       "period": "Dec 2025–Jan 2026",
       "role": "Open-source project",
       "company": "Independent",
-      "body": "Built a browser extension that turns GitHub pull request merges and Jira task closures into Dark Souls-inspired notifications with themed visuals and sound. Supports Microsoft Edge 143+, Google Chrome 143+, and Opera 125+.",
-      "stack": [
-        "Browser extension",
-        "GitHub",
-        "Jira",
-        "Cross-browser"
-      ],
+      "body": "A browser extension that turns GitHub pull request merges and Jira task closures into Dark Souls-inspired notifications, with themed visuals and sound. Built the extension, including the event handling for both services and its cross-browser support. Works on Edge 143+, Chrome 143+ and Opera 125+.",
+      "stack": ["Browser extension", "GitHub", "Jira", "Cross-browser"],
       "url": "https://github.com/arche94/dark-souls-notifications"
     },
     {
@@ -61,13 +38,8 @@
       "period": "2018–2019",
       "role": "Academic projects",
       "company": "University of Pisa",
-      "body": "Compared Ridge, Lasso, and ElasticNet models for house price prediction using cross-validation; implemented Fortune’s algorithm for Voronoi diagrams in Python; and built a CRM application in C++ for a high-performance programming course.",
-      "stack": [
-        "Python",
-        "Machine learning",
-        "C++",
-        "Algorithms"
-      ]
+      "body": "Three standalone projects: house price prediction models, a Voronoi diagram generator, and a CRM application. Compared Ridge, Lasso and ElasticNet using cross-validation, implemented Fortune's algorithm in Python, and built the CRM in C++ for a high-performance programming course.",
+      "stack": ["Python", "Machine learning", "C++", "Algorithms"]
     }
   ]
 }
