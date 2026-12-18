@@ -76,12 +76,6 @@ collections:
             label_singular: Experience entry
             widget: list
             fields: &timeline_fields
-              - {
-                  name: order,
-                  label: Display order,
-                  widget: number,
-                  value_type: int,
-                }
               - { name: period, label: Period, widget: string }
               - { name: title, label: Title, widget: string }
               - { name: company, label: Organization, widget: string }
@@ -111,12 +105,6 @@ collections:
             label_singular: Project
             widget: list
             fields:
-              - {
-                  name: order,
-                  label: Display order,
-                  widget: number,
-                  value_type: int,
-                }
               - { name: title, label: Title, widget: string }
               - { name: period, label: Period, widget: string }
               - { name: role, label: Role, widget: string }
@@ -158,12 +146,6 @@ collections:
                 widget: object
                 fields:
                   - { name: sectionTitle, label: Section title, widget: string }
-                  - { name: period, label: Section period, widget: string }
-                  - {
-                      name: itemNumberPrefix,
-                      label: Item number prefix,
-                      widget: string,
-                    }
               - name: experience
                 label: Experience section
                 widget: object
