@@ -41,15 +41,6 @@ collections:
                 widget: list
                 field: { name: item, label: Item, widget: string }
               - { name: lede, label: Introduction paragraph, widget: text }
-          - name: contact
-            label: Contact details
-            widget: object
-            fields:
-              - name: languages
-                label: Languages
-                widget: list
-                field: { name: item, label: Language, widget: string }
-              - { name: base, label: Location and timezone, widget: string }
           - name: socials
             label: Social links
             widget: list
@@ -184,12 +175,6 @@ collections:
                 fields:
                   - { name: sectionTitle, label: Section title, widget: string }
                   - { name: prompt, label: Contact prompt, widget: string }
-                  - {
-                      name: languages,
-                      label: Languages heading,
-                      widget: string,
-                    }
-                  - { name: base, label: Location heading, widget: string }
               - name: stack
                 label: Stack section
                 widget: object

@@ -128,6 +128,7 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
           ))}
         </div>
       </div>
+      <p class="copyright">{site.copyright}</p>
     </div>
   </footer>
 </Base>
@@ -332,6 +333,14 @@ const timeline = [...jobs.items, ...education.items].sort((a, b) => {
   .social-links a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  .copyright {
+    margin: 56px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    text-align: center;
   }
   @media (max-width: 700px) {
     .hero {
